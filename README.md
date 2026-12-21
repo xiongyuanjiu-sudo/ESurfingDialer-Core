@@ -1,6 +1,6 @@
 # ESurfingDialer-Core
 
-ESurfingDialer 跨平台（Android / Windows）共享上游仓库，统一维护 CCTP 加解密、协议解析、核心数据模型与跨端测试向量。
+ESurfingDialer 跨平台（Android / Windows / OpenWrt）共享上游仓库，统一维护 CCTP 加解密、协议解析、核心数据模型与跨端测试向量。
 
 ## 仓库内容
 
@@ -13,8 +13,9 @@ ESurfingDialer 跨平台（Android / Windows）共享上游仓库，统一维护
 
 ## 下游客户端仓库
 
-- Windows（直接通过 Cargo 依赖 `esurfing-core`）：[ESurfingDialer-Windows](https://gitee.com/xiong-yuanjiu/ESurfingDialer-Windows)（本地路径 `../ESurfingDialer-Windows`）
-- Android（当前保留 Kotlin 实现，以 `spec/` 作为协议与测试向量上游）：[ESurfingDialer-Android-HyperOS4](https://gitee.com/xiong-yuanjiu/esurfing-dialer-android-hyper-os4)（本地路径 `../ESurfingDialer-Android-HyperOS4`）
+- Windows（直接通过 Cargo 依赖 `esurfing-core`）：[ESurfingDialer-Windows](https://github.com/xiongyuanjiu-sudo/ESurfingDialer-Windows) / [Gitee](https://gitee.com/xiong-yuanjiu/ESurfingDialer-Windows)（本地路径 `../ESurfingDialer-Windows`）
+- OpenWrt / ImmortalWrt（纯 Rust `musl` 多拨多腿守护进程，直接依赖 `esurfing-core`）：[ESurfingDialer-OpenWrt](https://github.com/xiongyuanjiu-sudo/ESurfingDialer-OpenWrt) / [Gitee](https://gitee.com/xiong-yuanjiu/ESurfingDialer-OpenWrt)（本地路径 `../ESurfingDialer-OpenWrt`）
+- Android（当前保留 Kotlin 实现，以 `spec/` 作为协议与测试向量上游）：[ESurfingDialer-Android-HyperOS4](https://github.com/xiongyuanjiu-sudo/ESurfingDialer-Android-HyperOS4) / [Gitee](https://gitee.com/xiong-yuanjiu/esurfing-dialer-android-hyper-os4)（本地路径 `../ESurfingDialer-Android-HyperOS4`）
 
 ## 验证
 
