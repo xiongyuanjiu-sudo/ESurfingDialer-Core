@@ -1,6 +1,8 @@
 # ESurfingDialer-Core
 
-ESurfingDialer 跨平台（Android / Windows / OpenWrt）共享上游仓库，统一维护 CCTP 加解密、协议解析、核心数据模型与跨端测试向量。
+ESurfingDialer 跨平台（Android / Windows / OpenWrt）共享上游仓库，面向**中国电信「天翼校园网」**（ESurfing / 天翼客户端 CCTP 认证，及可选的 H3C 网页 Portal 登录），统一维护 CCTP 加解密、协议解析、核心数据模型与跨端测试向量。
+
+> **适用范围**：仅适用于使用天翼校园网（天翼客户端 CCTP 认证）的高校网络；网页 Portal 自动登录目前仅针对五邑大学 H3C Portal 适配。本项目为独立第三方开源实现，与中国电信及任何高校均无隶属或官方合作关系。
 
 ## 仓库内容
 
