@@ -1,6 +1,6 @@
 [package]
 name = "esurfing-core"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Shared CCTP crypto, protocol, models, and cross-platform specification for ESurfingDialer (Android & Windows)"
 license = "MIT"

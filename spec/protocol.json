@@ -52,6 +52,24 @@
     "Authenticating",
     "WaitingSms",
     "Online",
-    "ErrorBackoff"
-  ]
+    "ErrorBackoff",
+    "LinkUnreachable"
+  ],
+  "link_health": {
+    "portal_logged_retry_secs": 120,
+    "link_unreachable_error_patterns": [
+      "host is unreachable",
+      "network is unreachable",
+      "no route to host",
+      "address not available",
+      "cannot assign requested address",
+      "os error 113",
+      "os error 101",
+      "os error 99",
+      "os error 51",
+      "os error 65",
+      "os error 10051",
+      "os error 10065"
+    ]
+  }
 }

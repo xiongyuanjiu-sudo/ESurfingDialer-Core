@@ -11,6 +11,7 @@ pub enum DialerPhase {
     WaitingSms,
     Online,
     ErrorBackoff,
+    LinkUnreachable,
 }
 
 impl DialerPhase {
@@ -25,6 +26,7 @@ impl DialerPhase {
             DialerPhase::WaitingSms => "等待输入短信验证码",
             DialerPhase::Online => "已认证 · 保活运行中",
             DialerPhase::ErrorBackoff => "认证失败 · 退避重试中",
+            DialerPhase::LinkUnreachable => "接口不可达 · 等待网络恢复",
         }
     }
 }
