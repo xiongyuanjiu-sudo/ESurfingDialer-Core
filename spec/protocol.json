@@ -71,5 +71,8 @@
       "os error 10051",
       "os error 10065"
     ]
+  },
+  "ip_renew": {
+    "cooldown_secs": 30
   }
 }

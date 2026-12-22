@@ -7,7 +7,7 @@ ESurfingDialer 跨平台（Android / Windows / OpenWrt）共享上游仓库，�
 ## 仓库内容
 
 - `src/crypto/`：9 种 CCTP 加密算法实现（AES-CBC 双 IV、AES-ECB、3DES-CBC/ECB、SM4-CBC/ECB、ZUC-128、ModXTEA、ModXTEA-IV）及密钥表 `key_data.rs`。
-- `src/protocol/`：CCTP 常量、状态机字段 `DialerState`、固定/动态 ZSM v2 会话管理 `SessionManager`、XML 报文构造与脱敏摘要、H3C Portal 解析器、链路健康基线 `link_health`（`LinkUnreachable` 判定、退避、Portal 已登录文案、portal 盲区超时）。
+- `src/protocol/`：CCTP 常量、状态机字段 `DialerState`、固定/动态 ZSM v2 会话管理 `SessionManager`、XML 报文构造与脱敏摘要、H3C Portal 解析器、链路健康基线 `link_health`（`LinkUnreachable` 判定、退避、Portal 已登录文案、portal 盲区超时）、更换公网 IP 基线 `ip_renew`（DHCP 释放重取后的结果判定与文案、30s 冷却）。
 - `src/models/`：跨端共享核心数据模型（`AccountProfile` 与预设、`DialerConfig`、`DialerPhase`、`HeartbeatRecord`、`DiagnosticProbeResult`、`SessionMetadata`、`LogStore`）。
 - `spec/`：跨语言单一事实源规范与黄金测试向量（供 Android Kotlin 与 Windows Rust 同步校验）：
   - `spec/protocol.json`：常量、算法 ID 表、预设账号与状态枚举。

@@ -121,6 +121,9 @@ pub struct DialerSnapshot {
     pub session: SessionMetadata,
     pub pending_sms_verification: bool,
     pub heartbeat_history: Vec<HeartbeatRecord>,
+    pub ip_renew_running: bool,
+    pub ip_renew_message: String,
+    pub ip_renew_at_ms: i64,
 }
 
 impl Default for DialerSnapshot {
@@ -153,6 +156,9 @@ impl Default for DialerSnapshot {
             session: SessionMetadata::default(),
             pending_sms_verification: false,
             heartbeat_history: Vec::new(),
+            ip_renew_running: false,
+            ip_renew_message: String::new(),
+            ip_renew_at_ms: 0,
         }
     }
 }
