@@ -65,9 +65,11 @@ pub fn classify_ip_renew(old: &str, new: &str) -> IpRenewOutcome {
 }
 
 /// Remaining cooldown seconds. `last_epoch_secs == 0` means "never renewed".
-/// Returns 0 when elapsed >= cooldown or when the clock moved backwards.
+/// `now_epoch_secs == last_epoch_secs` is the same second (back-to-back clicks)
+/// and still counts as full cooldown; only strictly earlier timestamps (the
+/// wall clock moved backwards) disable the cooldown.
 pub fn cooldown_remaining_secs(last_epoch_secs: i64, now_epoch_secs: i64) -> u64 {
-    if last_epoch_secs <= 0 || now_epoch_secs <= last_epoch_secs {
+    if last_epoch_secs <= 0 || now_epoch_secs < last_epoch_secs {
         return 0;
     }
     let elapsed = (now_epoch_secs - last_epoch_secs) as u64;
@@ -118,6 +120,8 @@ mod tests {
         assert_eq!(cooldown_remaining_secs(1_000, 1_010), 20);
         assert_eq!(cooldown_remaining_secs(1_000, 1_030), 0);
         assert_eq!(cooldown_remaining_secs(1_000, 1_500), 0);
+        // same second (back-to-back click) still inside cooldown
+        assert_eq!(cooldown_remaining_secs(1_000, 1_000), 30);
         // clock moved backwards → no cooldown
         assert_eq!(cooldown_remaining_secs(1_000, 900), 0);
     }
